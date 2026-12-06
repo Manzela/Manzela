@@ -1,90 +1,109 @@
-<div align="center">
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/hero-light.svg">
+    <img src="profile/hero-light.svg" width="840" alt="Daniel Manzela — I build AI products that take real work off people's plates—and the guardrails that make them safe to run without someone babysitting every step.">
+  </picture>
+</p>
 
-# Daniel Manzela
+Most AI demos look great for five minutes and fall apart on real jobs. They forget what you decided yesterday, burn through budgets, or quietly mark broken work "done." My projects focus on the practical plumbing around the model: shared memory across tools, hard spending limits, and separate checks before anything ships.
 
-**Builder of governed multi-agent systems**
+<p>
+  <a href="https://always-on.cloud"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/alwayson-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/alwayson-light.svg"><img src="profile/pills/alwayson-light.svg" width="140" height="34" alt="always-on.cloud"></picture></a>
+  <a href="https://manzela.github.io/Manzela/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/portfolio-light.svg"><img src="profile/pills/portfolio-light.svg" width="98" height="34" alt="Portfolio"></picture></a>
+  <a href="https://medium.com/@manzela"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/writing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/writing-light.svg"><img src="profile/pills/writing-light.svg" width="90" height="34" alt="Writing"></picture></a>
+  <a href="https://linkedin.com/in/manzela"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/linkedin-light.svg"><img src="profile/pills/linkedin-light.svg" width="98" height="34" alt="LinkedIn"></picture></a>
+  <a href="mailto:danielq1603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/email-light.svg"><img src="profile/pills/email-light.svg" width="178" height="34" alt="danielq1603@gmail.com"></picture></a>
+</p>
 
-Fail-closed pipelines, specialist bots, and live observability.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/masthead-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/masthead-light.svg">
+    <img src="profile/masthead-light.svg" width="840" alt="How these systems work: 01 Filter (check inputs first), 02 Run (focused AI step), 03 Verify (separate check), 04 Remember (shared memory across tools).">
+  </picture>
+</p>
 
-[![TNG Shopper](https://img.shields.io/badge/TNG%20Shopper-company-b8512a?style=flat)](https://tngshopper.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-manzela.github.io-4a4a4a?style=flat)](https://manzela.github.io/Manzela/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-manzela-4a4a4a?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/manzela)
-[![Medium](https://img.shields.io/badge/Essays-%40manzela-4a4a4a?style=flat&logo=medium&logoColor=white)](https://medium.com/@manzela)
-[![Email](https://img.shields.io/badge/Email-contact-b8512a?style=flat)](mailto:danielq1603@gmail.com)
+## Projects
 
-</div>
+<table>
+<tr>
+<td width="50%" valign="top">
 
----
+<a href="https://github.com/Manzela/alwayson-memory-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/alwayson-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/alwayson-light.svg"><img src="profile/cards/alwayson-light.svg" width="400" alt="AlwaysOn Memory — live"></picture></a>
 
-## 01 — The numbers
+Switch between Claude Code, Cursor, and ChatGPT without re-explaining your project every time. It gives 19+ AI tools one shared memory and handoff workspace, plus a small CLI to fix broken connections.
 
-<div align="center">
+<code>npx alwayson-memory-mcp demo</code><br>
+<sub><a href="https://always-on.cloud">always-on.cloud</a> · <a href="https://always-on.cloud/docs">Docs</a> · <a href="https://github.com/Manzela/alwayson-memory-mcp">GitHub</a></sub>
 
-<a href="https://manzela.github.io/Manzela/">
-  <img src="profile/kpi.svg" width="840" alt="Production KPIs: 10.5M product pages under autonomous management · 234 websites, 11 enterprise clients, 5 countries · $0.0006 marginal cost per page · 68.9% autonomous quality-gate pass rate. Last-sync timestamp rendered inside the image.">
-</a>
+</td>
+<td width="50%" valign="top">
 
-<!--START_SECTION:kpi_text-->**10.5M** product pages under autonomous management · **234** websites · 11 enterprise clients · 5 countries · **$0.0006** marginal cost per page · **68.9%** quality-gate pass rate (fail-closed by design)<!--END_SECTION:kpi_text-->
+<a href="https://github.com/Manzela/Antigravity-OS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/agos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/agos-light.svg"><img src="profile/cards/agos-light.svg" width="400" alt="Antigravity OS — live"></picture></a>
 
-<sub>figures re-rendered nightly from <a href="https://manzela.github.io/pipeline-observatory/">production telemetry</a> · per-client evidence: <a href="https://manzela.github.io/pipeline-observatory/case-studies.html">Google Search Console case studies</a> · last audit: <!--START_SECTION:stamp-->2026-12-06<!--END_SECTION:stamp--></sub>
+A safety layer for AI agents that enforces budget limits, records every step, and stops infinite loops before they get expensive. It runs in plain Python with no cloud setup required.
 
-</div>
+<code>pip install ag-os</code><br>
+<sub><a href="https://pypi.org/project/ag-os/">PyPI</a> · <a href="https://manzela.github.io/Antigravity-OS/">Architecture</a> · <a href="https://github.com/Manzela/Antigravity-OS">GitHub</a></sub>
 
----
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-## 02 — Systems
+<a href="https://github.com/Manzela/workforce-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/workforce-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/workforce-light.svg"><img src="profile/cards/workforce-light.svg" width="400" alt="Workforce Observability — live"></picture></a>
 
-| | System | Scale / status | Proof |
-|---|---|---|---|
-| <img src="profile/status/workforce.svg" width="10" alt="status"> | **Workforce Observability** | Live dashboard for Envoy–Acquisition agent runs | [workforce-observability.vercel.app](https://workforce-observability.vercel.app/) · [Repo](https://github.com/Manzela/workforce-observability) |
-| <img src="profile/status/workforce.svg" width="10" alt="status"> | **Acquisition Agent** — governed county research for value-add retail | Live on Bartow and other counties · delivery behind explicit approval | [Case study](https://manzela.github.io/Manzela/acquisition-agent.html) · [Repo](https://github.com/Manzela/acquisition-workforce) |
-| <img src="profile/status/tng.svg" width="10" alt="status"> | **TNG Shopper** — autonomous content pipeline: 7-node gated DAG, self-hosted Gemma 4 26B MoE on vLLM | <!--START_SECTION:tng_metric-->10.5M pages · 234 sites · 11 enterprise clients · 5 countries<!--END_SECTION:tng_metric--> | [Pipeline Observatory](https://manzela.github.io/pipeline-observatory/) · [GSC evidence](https://manzela.github.io/pipeline-observatory/case-studies.html) |
-| <img src="profile/status/atelier.svg" width="10" alt="status"> | **Atelier** — autonomous design agent, Google for Startups AI Agents Challenge 2026 | Experimental. Deterministic gates before any LLM judge · multi-judge consensus · DPO self-improvement flywheel | [atelier.autonomous-agent.dev](https://atelier.autonomous-agent.dev) · [Repo](https://github.com/Manzela/Atelier) |
-| <img src="profile/status/agdag.svg" width="10" alt="status"> | **agent-dag-pipeline** — the open-source fail-closed agent DAG behind the pipeline | <!--START_SECTION:agdag_metric-->~33,000 production LLM calls across 4 model generations<!--END_SECTION:agdag_metric--> | [Live telemetry](https://manzela.github.io/pipeline-observatory/) · [Video](https://youtu.be/czZsPbylC1M) |
-| <img src="profile/status/agos.svg" width="10" alt="status"> | **ag-os** — governance kernel for AI agents (`pip install ag-os`) | <a href="https://pypi.org/project/ag-os/"><img src="https://img.shields.io/pypi/v/ag-os?style=flat&color=b8512a&label=PyPI" alt="PyPI version"></a> <a href="https://pypi.org/project/ag-os/"><img src="https://static.pepy.tech/badge/ag-os/month" alt="downloads per month"></a> | [PyPI](https://pypi.org/project/ag-os/) · [Repo](https://github.com/Manzela/Antigravity-OS) |
+A live dashboard for multi-step AI research teams. It shows what's finished, what's waiting for approval, and where an agent got stuck—built while automating commercial real-estate research.
 
-<sub>Status dots are re-probed nightly. A system that stops answering shows a hollow "unverified" dot; a persistently retired endpoint is demoted to "archived" — a live dot is never shown on a dead link.</sub>
+<sub><a href="https://workforce-observability.grok.me/">Live dashboard</a> · <a href="https://manzela.github.io/Manzela/acquisition-agent.html">Case study</a> · <a href="https://github.com/Manzela/workforce-observability">GitHub</a></sub>
 
----
+</td>
+<td width="50%" valign="top">
 
-## 03 — The open ledger
+<a href="https://github.com/Manzela/Agentic-Driven-SDLC"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/sdlc-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/sdlc-light.svg"><img src="profile/cards/sdlc-light.svg" width="400" alt="Agentic-Driven SDLC"></picture></a>
 
-Selected engineering. Every claim maps to committed code — clone and verify, or read the auditor's notes in the appendix below, where each load-bearing figure is re-derived weekly in CI.
+A workflow for AI coding agents where the agent writing code isn't allowed to mark its own task finished. A separate verifier has to run the tests and attach proof before anything counts as done.
 
-| Repository | One verified outcome | Signal |
-|---|---|---|
-| [**workforce-observability**](https://github.com/Manzela/workforce-observability) | Live dashboard that reads the agent run log and surfaces schema integrity, drift, and hard gates | [Live](https://workforce-observability.vercel.app/) |
-| [**acquisition-workforce**](https://github.com/Manzela/acquisition-workforce) | Specialist bots for county research with provenance, provisional exclusions, and approval gates | [Case study](https://manzela.github.io/Manzela/acquisition-agent.html) |
-| [**Atelier**](https://github.com/Manzela/Atelier) | Deterministic gates always precede probabilistic agents; hermetic, offline `make verify`; per-axis provenance on 5 rubric judges | Google AI Agents Challenge 2026 |
-| [**agent-dag-pipeline**](https://github.com/Manzela/agent-dag-pipeline) | Fail-closed 7-node DAG: O·R·A·V multi-model evaluation, immutable failure records, DPO + LoRA self-improvement flywheel | <img src="https://img.shields.io/github/license/Manzela/agent-dag-pipeline?style=flat&color=4a4a4a" alt="license"> |
-| [**Antigravity-OS**](https://github.com/Manzela/Antigravity-OS) | Zero-LLM governance kernel: policy-as-code constitution, solvency gate, flight recorder, full audit trail | <img src="https://img.shields.io/pypi/v/ag-os?style=flat&color=b8512a&label=ag-os" alt="PyPI version"> |
-| [**gemma4-vllm-deployment**](https://github.com/Manzela/gemma4-vllm-deployment) | Every failure mode on the road to Gemma 4 MoE on vLLM / 1×A100-80GB, documented with its fix — plus the single working config | [Forensic runbook](https://github.com/Manzela/gemma4-vllm-deployment/blob/main/docs/FORENSIC_RUNBOOK.md) |
-| [**WP-Multisite**](https://github.com/Manzela/WP-Multisite) | The production publishing surface behind the pipeline, sanitized verbatim — 1,056-line JSON-LD generator, AI-search-aware `llms.txt` / `robots.txt` | Production blueprint |
+<sub><a href="https://github.com/Manzela/Agentic-Driven-SDLC">GitHub</a></sub>
 
----
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-## 04 — Fail-closed, by construction
+<a href="https://github.com/Manzela/agent-dag-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/agdag-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/agdag-light.svg"><img src="profile/cards/agdag-light.svg" width="400" alt="Agent DAG Pipeline"></picture></a>
 
-> The secret isn't making the AI smarter — it's building a strict system of rules that automatically catches and drops the AI's mistakes.
+The open-source content engine from TNG Shopper (my previous retail company, 2020–2026). It generated and checked 10.5M store product pages automatically, dropping anything that missed quality standards.
 
-| Layer | Mechanism | Committed in |
-|---|---|---|
-| Spend | Per-user lifetime token cap enforced server-side **before** any model call | [Atelier](https://github.com/Manzela/Atelier) |
-| Spend | Daily hard cap at the LLM proxy · alerts at 50 / 75 / 90 / 100% | [AutonomousAgent](https://github.com/Manzela/AutonomousAgent) |
-| State | Immutable `FailureRecord` on every exit · store-context integrity asserted at ENTRY and PRE_EXPORT | [agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline) |
-| Policy | Policy-as-code constitution · solvency gate · retry limit with human escalation · zero-LLM core | [Antigravity-OS](https://github.com/Manzela/Antigravity-OS) |
-| Input | Prompt-injection screening wraps every model call | [Atelier](https://github.com/Manzela/Atelier) · [agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline) |
-| Training | RL kill-switches on cost overrun and eval regression · promotion only on measured eval gain | [AutonomousAgent](https://github.com/Manzela/AutonomousAgent) |
+<sub><a href="https://manzela.github.io/pipeline-observatory/">Live observatory</a> · <a href="https://manzela.github.io/pipeline-observatory/case-studies.html">Search Console results</a> · <a href="https://github.com/Manzela/agent-dag-pipeline">GitHub</a></sub>
 
-**Operating principles**
+</td>
+<td width="50%" valign="top">
 
-1. **Deterministic gates in front of probabilistic agents — never the reverse.** Invalid input is rejected before a single token is spent.
-2. **Fail closed.** Every pipeline exit is a recorded, causally-traced failure; budget caps are enforced server-side before any model call.
-3. **Self-improvement is governed.** DPO/RLAIF flywheels promote adapters only past gated evals, with kill-switches on cost overrun and regression.
+<a href="https://atelier.autonomous-agent.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/atelier-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/atelier-light.svg"><img src="profile/cards/atelier-light.svg" width="400" alt="Atelier — live"></picture></a>
 
----
+An experimental UI design agent built for the Google for Startups AI Agents Challenge 2026. It checks every generated screen for accessibility and layout rules before showing you a result.
 
-## 05 — This quarter
+<sub><a href="https://atelier.autonomous-agent.dev">Live demo</a></sub>
+
+</td>
+</tr>
+</table>
+
+<sub>A nightly job checks each live dot above. If a site goes down, its dot turns hollow rather than showing a dead link as live.</sub>
+
+**More code** — [**gemma4-vllm-deployment**](https://github.com/Manzela/gemma4-vllm-deployment) (a step-by-step guide and working config for running Google's Gemma 4 on a single GPU, including the 19 errors we hit along the way) · [**AutonomousAgent**](https://github.com/Manzela/AutonomousAgent) (a Docker setup for running a 24/7 personal agent with spending limits and sandboxes) · [**WP-Multisite**](https://github.com/Manzela/WP-Multisite) (a WordPress multisite template built for AI search crawlers) · [**WWAW**](https://github.com/Manzela/WWAW) (open-web agent experiments).
+
+## Activity & writing
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/telemetry-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/telemetry-light.svg">
+    <img src="profile/telemetry-light.svg" width="840" alt="GitHub activity: commits across public repositories in the last 12 months and languages by bytes of code.">
+  </picture>
+</p>
 
 <table><tr><td valign="top" width="50%">
 
@@ -107,72 +126,40 @@ Selected engineering. Every claim maps to committed code — clone and verify, o
 
 </td></tr></table>
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/divider-light.svg">
+    <img src="profile/divider-light.svg" width="840" alt="">
+  </picture>
+</p>
 
-## 06 — Credentials & recognition
-
-<a href="https://partner.skills.google/public_profiles/69fa3af8-3032-4a04-a818-f7277009c3a9"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FManzela%2FManzela%2Fmain%2Fprofile%2Fdata%2Fgcp-credentials.json&style=flat" alt="Google Cloud credentials"></a>
-<a href="assets/retailtech-2025-report.pdf"><img src="https://img.shields.io/badge/Top%20100-Retail--Tech%202025-b8512a?style=flat" alt="Top 100 Retail-Tech 2025"></a>
-
-<!--START_SECTION:certs-->
-Google Cloud **Generative AI Leader** (active) · Google Cloud **Professional ML Engineer** (Jun 2026) · Product Experts **Certified Product Manager** (active) · CrewAI **Multi-Agent Systems** (active) · **32** Google Cloud credentials · Guest lecturer, Bar-Ilan University (May 2025)
-<!--END_SECTION:certs-->
-
-Named inventor on **15 patent claims** in physical-context AI — an 11-agent system fusing search-intent and geospatial data to forecast street-level demand across 15,600+ store locations. [The Elysium case study](https://manzela.github.io/Manzela/elysium/)
-
----
-
-## 07 — Contact
-
-Building specialist-bot systems and the observability that keeps them honest.
-
-**[danielq1603@gmail.com](mailto:danielq1603@gmail.com)** · [LinkedIn](https://linkedin.com/in/manzela) — I read every message.
-
-<sub>**Colophon** — this page maintains itself: a nightly GitHub Action re-renders every figure and health probe, and a weekly audit job re-derives every load-bearing claim from a fresh clone of its source repo. Anything it cannot verify is stamped stale — never invented. [The nightly workflow](.github/workflows/profile-refresh.yml) · [The weekly audit](.github/workflows/verify-claims.yml) · [The build script](profile/build_profile.py)</sub>
-
----
+I build retail AI products at Nexite during the day and open-source tools at night. If you want to compare notes, email me at **[danielq1603@gmail.com](mailto:danielq1603@gmail.com)** or reach me on [LinkedIn](https://linkedin.com/in/manzela).
 
 <details>
-<summary><b>Appendix — stack, auditor's notes & the longer story</b></summary>
+<summary>How this page stays up to date</summary>
 
 <br>
 
-**Where I'm fluent**
-
-```text
-agents      google-adk · vertex-agent-engine · mcp · a2a · litellm · crewai
-training    dpo / preference-tuning · lora / s-lora / qlora · rlaif flywheels · ppo / grpo
-serving     vllm (moe, multi-lora, a100) · cloud-run · gke · fastapi · gcsfuse
-evals       llm-as-judge (o·r·a·v) · multi-judge consensus · golden trajectories · axe / lighthouse
-guardrails  model-armor · policy-as-code (ag-os) · budget caps · tiered sandboxes · opa · vault
-telemetry   opentelemetry · cloud-trace · langfuse · arize phoenix · bigquery
-data        apache beam / dataflow · pub/sub · postgres · redis · vector dbs · uber h3
-platforms   gcp (vertex ai · bigquery · gke) · kubernetes · terraform · wordpress multisite · shopify
-languages   python · go · node.js · typescript · react
-```
-
-**Auditor's notes** — every load-bearing number on this page is re-derived from a fresh clone, weekly, in CI. A figure that can't be reproduced is stamped stale, not repeated.
+A nightly workflow ([profile-refresh.yml](https://github.com/Manzela/Manzela/blob/main/.github/workflows/profile-refresh.yml)) updates the charts, releases, essays, and status dots above. A weekly workflow ([verify-claims.yml](https://github.com/Manzela/Manzela/blob/main/.github/workflows/verify-claims.yml)) clones each public repo fresh to verify the test and package counts below—marking anything it can't reproduce as stale instead of guessing.
 
 <!--START_SECTION:claims-->
 | Claim | Value | Derived by | Verified |
 |---|---:|---|---|
-| Test functions ([Atelier](https://github.com/Manzela/Atelier)) | 1,315 in 120 files | `grep -rcE '^\s*(async )?def test_' --include='*.py'` on fresh clone | ⚠ stale since 2026-08-10 |
-| Test functions ([AutonomousAgent](https://github.com/Manzela/AutonomousAgent)) | 2,011 in 198 files | `grep -rcE '^\s*(async )?def test_' --include='*.py'` on fresh clone | 2026-11-30 |
-| Test functions ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 133 in 9 files | `grep -rcE '^\s*(async )?def test_' --include='*.py'` on fresh clone | 2026-11-30 |
-| Test functions ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 61 in 4 files | `grep -rcE '^\s*(async )?def test_' --include='*.py'` on fresh clone | 2026-11-30 |
-| O·R·A·V gate thresholds ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 0.6 / 0.7 / 0.8 / 0.6 | constants in `agent_dag/config.py`, fresh clone | 2026-11-30 |
-| Constitution rules ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 9 | count of `templates/rules/*.md` on fresh clone | 2026-11-30 |
-| Documented failure modes, forensic runbook ([gemma4-vllm-deployment](https://github.com/Manzela/gemma4-vllm-deployment)) | 19 | numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone | 2026-11-30 |
+| Companion CLI package ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | v3.2.0 · 0 runtime deps | `version` & `dependencies` in `package.json`, fresh clone | 2026-12-06 |
+| CLI test cases ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | 14 in 1 file | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-06 |
+| Z3 formal assertions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 34 | `check(` calls in `verification/formal_verification_merged.py`, fresh clone | 2026-12-06 |
+| Test functions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 643 in 71 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
+| Test cases ([workforce-observability](https://github.com/Manzela/workforce-observability)) | 275 in 17 files | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-06 |
+| Test functions ([AutonomousAgent](https://github.com/Manzela/AutonomousAgent)) | 2,011 in 198 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
+| Test functions ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 133 in 9 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
+| Constitution rules ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 9 | count of `templates/rules/*.md`, fresh clone | 2026-12-06 |
+| Test functions ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 61 in 4 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
+| O·R·A·V gate thresholds ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 0.6 / 0.7 / 0.8 / 0.6 | constants in `agent_dag/config.py`, fresh clone | 2026-12-06 |
+| Documented failure modes, forensic runbook ([gemma4-vllm-deployment](https://github.com/Manzela/gemma4-vllm-deployment)) | 19 | numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone | 2026-12-06 |
+| JSON-LD schema generator, lines ([WP-Multisite](https://github.com/Manzela/WP-Multisite)) | 1,057 | line count of `SchemaServiceProvider.php`, fresh clone | 2026-12-06 |
 <!--END_SECTION:claims-->
-
-**Also in the lab** — [AutonomousAgent](https://github.com/Manzela/AutonomousAgent): Phase 1 local wrapper around Hermes. Control plane designed, not fully wired.
-
-**Before TNG Shopper** — CTO & AI Product Engineer at Tasko AI: a WhatsApp-native assistant for 153 paying clients resolving 1,561 distinct user intents, pre-trained on 21M+ messages · a camera-first retail onboarding tool (0 → $10K MRR, 3 computer-vision pipelines, 60M+ SKU catalog) · a 6-stage lead-qualification pipeline that drove $17M+ in new assets under management
-
-**The longer story (2013 → now)** — [Elysium](https://manzela.github.io/Manzela/elysium/) · [Tasko AI](https://manzela.github.io/Manzela/tasko-ai/) · [Seller App](https://manzela.github.io/Manzela/seller-app/) · [Data Mining](https://manzela.github.io/Manzela/data-mining/) · [Junior Years](https://manzela.github.io/Manzela/junior-years/) · [Essays](https://medium.com/@manzela)
-
-<sub>Numerals on this page are set in <a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> (OFL), pre-outlined so they render identically everywhere. English · Hebrew · Russian.</sub>
 
 </details>
 
-<div align="center"><sub>Tel Aviv & the wire</sub></div>
+<sub>Last sync: <!--START_SECTION:stamp-->2026-12-06<!--END_SECTION:stamp--> · Tel Aviv</sub>

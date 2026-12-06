@@ -6,7 +6,7 @@
 # The human half of the gate (not automatable): render the branch README and
 # inspect it in the four-way theme matrix — OS light/dark × forced GitHub
 # light/dark — plus Firefox and Safari (SMIL portability), and confirm
-# profile/kpi.svg reads as a complete masthead with animation stopped.
+# the hero and masthead SVGs read cleanly with animation stopped.
 
 name: profile-preview
 
@@ -25,11 +25,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Validate README, markers, SVGs, sanitizer contract
         run: python profile/build_profile.py --check
+
+      - name: Link audit
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3
+            --accept '200..=299,401,403,429,999'
+            --exclude 'linkedin\.com'
+            README.md
+          fail: true

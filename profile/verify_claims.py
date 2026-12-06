@@ -2,8 +2,9 @@
 """Weekly claims ledger for the profile README (github.com/Manzela).
 
 Re-derives every load-bearing figure on the profile from a fresh shallow clone
-of its source repo, then rewrites the "Auditor's notes" table between the
-<!--START_SECTION:claims--> markers and persists profile/data/claims.json.
+of its public source repo, then rewrites the "Weekly claims ledger" table
+between the <!--START_SECTION:claims--> markers and persists
+profile/data/claims.json.
 
 Fail-closed contract, per claim: a claim that cannot be re-derived keeps its
 last verified value and is rendered with a visible "⚠ stale since <date>"
@@ -42,9 +43,17 @@ def load_json(path: Path, default=None):
 def clone(owner: str, repo: str, dest: Path) -> Path | None:
     target = dest / repo
     result = subprocess.run(
-        ["git", "clone", "--quiet", "--depth", "1",
-         f"https://github.com/{owner}/{repo}.git", str(target)],
-        capture_output=True, timeout=300,
+        [
+            "git",
+            "clone",
+            "--quiet",
+            "--depth",
+            "1",
+            f"https://github.com/{owner}/{repo}.git",
+            str(target),
+        ],
+        capture_output=True,
+        timeout=300,
     )
     return target if result.returncode == 0 else None
 
@@ -52,24 +61,62 @@ def clone(owner: str, repo: str, dest: Path) -> Path | None:
 # ------------------------------------------------------------- derivations
 # Each returns (value, derived_by) or raises.
 
-TEST_RE = re.compile(r"^\s*(async\s+)?def test_", re.MULTILINE)
+PY_TEST_RE = re.compile(r"^\s*(async\s+)?def test_", re.MULTILINE)
+JS_TEST_RE = re.compile(r"\b(?:test|it)\s*\(")
+JS_TEST_GLOBS = ("*.test.mjs", "*.test.js", "*.test.ts", "*.spec.mjs", "*.spec.js", "*.spec.ts")
 
 
-def derive_test_count(repo_dir: Path):
+def derive_test_count(repo_dir: Path, _spec: dict):
     total, files = 0, 0
     for py in repo_dir.rglob("*.py"):
         if ".git" in py.parts:
             continue
-        hits = len(TEST_RE.findall(py.read_text(encoding="utf-8", errors="ignore")))
+        hits = len(PY_TEST_RE.findall(py.read_text(encoding="utf-8", errors="ignore")))
         if hits:
             total += hits
             files += 1
     if total == 0:
-        raise RuntimeError("no test functions found")
-    return f"{total:,} in {files} files", "`grep -rcE '^\\s*(async )?def test_' --include='*.py'` on fresh clone"
+        raise RuntimeError("no Python test functions found")
+    return f"{total:,} in {files} files", "`def test_` count across `*.py`, fresh clone"
 
 
-def derive_orav_thresholds(repo_dir: Path):
+def derive_js_test_count(repo_dir: Path, _spec: dict):
+    total, files = 0, 0
+    seen: set[Path] = set()
+    for pattern in JS_TEST_GLOBS:
+        for path in repo_dir.rglob(pattern):
+            if path in seen or ".git" in path.parts or "node_modules" in path.parts:
+                continue
+            seen.add(path)
+            hits = len(JS_TEST_RE.findall(path.read_text(encoding="utf-8", errors="ignore")))
+            if hits:
+                total += hits
+                files += 1
+    if total == 0:
+        raise RuntimeError("no JS/TS test cases found")
+    unit = "file" if files == 1 else "files"
+    return f"{total:,} in {files} {unit}", "`test(`/`it(` count across `*.test.*`, fresh clone"
+
+
+def derive_z3_checks(repo_dir: Path, _spec: dict):
+    target = repo_dir / "verification" / "formal_verification_merged.py"
+    text = target.read_text(encoding="utf-8")
+    count = len(re.findall(r"^\s*check\(", text, re.MULTILINE))
+    if count == 0:
+        raise RuntimeError("no check() assertions found")
+    return str(count), "`check(` calls in `verification/formal_verification_merged.py`, fresh clone"
+
+
+def derive_npm_zero_deps(repo_dir: Path, _spec: dict):
+    pkg = json.loads((repo_dir / "package.json").read_text(encoding="utf-8"))
+    version = pkg.get("version")
+    deps = pkg.get("dependencies") or {}
+    if not version:
+        raise RuntimeError("package.json missing version")
+    return f"v{version} · {len(deps)} runtime deps", "`version` & `dependencies` in `package.json`, fresh clone"
+
+
+def derive_orav_thresholds(repo_dir: Path, _spec: dict):
     config = (repo_dir / "agent_dag" / "config.py").read_text(encoding="utf-8")
     values = {}
     for dim in ("originality", "relevance", "accuracy", "value"):
@@ -81,14 +128,14 @@ def derive_orav_thresholds(repo_dir: Path):
     return joined, "constants in `agent_dag/config.py`, fresh clone"
 
 
-def derive_rule_count(repo_dir: Path):
+def derive_rule_count(repo_dir: Path, _spec: dict):
     rules = sorted((repo_dir / "templates" / "rules").glob("*.md"))
     if not rules:
         raise RuntimeError("no rule files found")
-    return str(len(rules)), "count of `templates/rules/*.md` on fresh clone"
+    return str(len(rules)), "count of `templates/rules/*.md`, fresh clone"
 
 
-def derive_runbook_sections(repo_dir: Path):
+def derive_runbook_sections(repo_dir: Path, _spec: dict):
     runbook = (repo_dir / "docs" / "FORENSIC_RUNBOOK.md").read_text(encoding="utf-8")
     count = len(re.findall(r"^### \d+\.\d+ ", runbook, re.MULTILINE))
     if count == 0:
@@ -96,11 +143,26 @@ def derive_runbook_sections(repo_dir: Path):
     return str(count), "numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone"
 
 
+def derive_file_lines(repo_dir: Path, spec: dict):
+    filename = spec.get("file")
+    if not filename:
+        raise RuntimeError("file_lines spec missing 'file'")
+    matches = [p for p in repo_dir.rglob(filename) if ".git" not in p.parts]
+    if not matches:
+        raise RuntimeError(f"{filename} not found in repo")
+    lines = len(matches[0].read_text(encoding="utf-8").splitlines())
+    return f"{lines:,}", f"line count of `{filename}`, fresh clone"
+
+
 DERIVATIONS = {
     "test_count": derive_test_count,
+    "js_test_count": derive_js_test_count,
+    "z3_checks": derive_z3_checks,
+    "npm_zero_deps": derive_npm_zero_deps,
     "orav_thresholds": derive_orav_thresholds,
     "rule_count": derive_rule_count,
     "runbook_sections": derive_runbook_sections,
+    "file_lines": derive_file_lines,
 }
 
 
@@ -109,7 +171,10 @@ DERIVATIONS = {
 
 def main() -> int:
     spec = load_json(PROFILE / "data" / "sources.json")
-    previous = {c["id"]: c for c in load_json(PROFILE / "data" / "claims.json", {"claims": []})["claims"]}
+    previous = {
+        c["id"]: c
+        for c in load_json(PROFILE / "data" / "claims.json", {"claims": []})["claims"]
+    }
     owner = spec["owner"]
 
     clones: dict[str, Path | None] = {}
@@ -129,7 +194,7 @@ def main() -> int:
             try:
                 if repo_dir is None:
                     raise RuntimeError(f"clone of {repo} failed")
-                value, derived_by = DERIVATIONS[claim["kind"]](repo_dir)
+                value, derived_by = DERIVATIONS[claim["kind"]](repo_dir, claim)
                 entry.update(value=value, derived_by=derived_by, verified_at=today(), stale=False)
             except Exception as exc:
                 prev = previous.get(claim["id"])
@@ -149,7 +214,7 @@ def main() -> int:
     (PROFILE / "data" / "claims.json").write_text(payload, encoding="utf-8")
 
     lines = ["", "| Claim | Value | Derived by | Verified |", "|---|---:|---|---|"]
-    esc = lambda s: str(s).replace("|", "\\|")  # a raw pipe would break the table
+    esc = lambda s: str(s).replace("|", "\\|")
     for r in rows:
         repo_link = f"[{r['repo'].split('/')[1]}](https://github.com/{r['repo']})"
         verified = f"⚠ stale since {r['verified_at']}" if r["stale"] else r["verified_at"]

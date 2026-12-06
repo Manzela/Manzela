@@ -1,9 +1,16 @@
 {
-  "tng": {
+  "alwayson": {
     "state": "operational",
     "consecutive_404s": 0,
     "last_ok": "2026-12-06",
-    "url": "https://tngshopper.com",
+    "url": "https://always-on.cloud",
+    "last_checked": "2026-12-06"
+  },
+  "workforce": {
+    "state": "operational",
+    "consecutive_404s": 0,
+    "last_ok": "2026-12-06",
+    "url": "https://workforce-observability.grok.me/",
     "last_checked": "2026-12-06"
   },
   "atelier": {
@@ -11,13 +18,6 @@
     "consecutive_404s": 0,
     "last_ok": "2026-12-06",
     "url": "https://atelier.autonomous-agent.dev",
-    "last_checked": "2026-12-06"
-  },
-  "agdag": {
-    "state": "operational",
-    "consecutive_404s": 0,
-    "last_ok": "2026-12-06",
-    "url": "https://manzela.github.io/pipeline-observatory/",
     "last_checked": "2026-12-06"
   },
   "agos": {
