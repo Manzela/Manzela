@@ -15,6 +15,8 @@ on:
     - cron: '43 4 * * *'   # nightly, off-peak, odd minute (cron drifts at :00)
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'profile/**'
       - '.github/workflows/profile-refresh.yml'
@@ -36,9 +38,11 @@ jobs:
       contents: write
       actions: write   # for the keepalive `gh workflow enable` step only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -59,17 +63,30 @@ jobs:
 
       - name: Guard — nothing outside README.md and profile/ may change
         run: |
-          unexpected=$(git status --porcelain | awk '{print $NF}' | grep -vE '^(README\.md|profile/)' || true)
+          unexpected=$(git status --porcelain | cut -c4- | grep -vE '^(README\.md|profile/)' || true)
           if [ -n "$unexpected" ]; then
             echo "::error::unexpected changes outside README.md/profile/: $unexpected"
             exit 1
           fi
 
       - name: Commit refreshed profile
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
+          branch: main
           commit_message: 'chore(profile): nightly refresh'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           file_pattern: 'README.md profile/**'
+
+      - name: Keep scheduled workflows enabled (belt and braces)
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          gh workflow enable profile-refresh.yml --repo "$GITHUB_REPOSITORY"
+          gh workflow enable verify-claims.yml --repo "$GITHUB_REPOSITORY"
 
       - name: Link audit
         if: github.ref == 'refs/heads/main'
@@ -81,15 +98,6 @@ jobs:
             --exclude 'linkedin\.com'
             README.md
           fail: true
-
-      - name: Keep scheduled workflows enabled (belt and braces)
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        continue-on-error: true
-        run: |
-          gh workflow enable profile-refresh.yml --repo "$GITHUB_REPOSITORY"
-          gh workflow enable verify-claims.yml --repo "$GITHUB_REPOSITORY"
 
       - name: Surface degraded fetches as a failure
         if: steps.build.outputs.degraded == '1'

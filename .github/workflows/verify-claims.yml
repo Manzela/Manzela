@@ -12,6 +12,8 @@ on:
     - cron: '7 3 * * 1'   # weekly, Monday, odd minute
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'profile/verify_claims.py'
       - 'profile/data/sources.json'
@@ -31,9 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -49,16 +53,20 @@ jobs:
 
       - name: Guard — nothing outside README.md and profile/ may change
         run: |
-          unexpected=$(git status --porcelain | awk '{print $NF}' | grep -vE '^(README\.md|profile/)' || true)
+          unexpected=$(git status --porcelain | cut -c4- | grep -vE '^(README\.md|profile/)' || true)
           if [ -n "$unexpected" ]; then
             echo "::error::unexpected changes outside README.md/profile/: $unexpected"
             exit 1
           fi
 
       - name: Commit refreshed ledger
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
+          branch: main
           commit_message: 'chore(profile): weekly claims audit'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           file_pattern: 'README.md profile/**'
 
       - name: Surface unreproducible claims as a failure

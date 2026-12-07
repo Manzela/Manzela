@@ -1,12 +1,36 @@
 {
-  "note": "Pinned source repos and derivation specs for the weekly claims ledger (verify_claims.py). Each claim is re-derived from a fresh shallow clone; a claim that cannot be reproduced keeps its last verified value and is stamped stale.",
+  "note": "Pinned public source repos and derivation specs for the weekly claims ledger (verify_claims.py). Each claim is re-derived from a fresh shallow clone; a claim that cannot be reproduced keeps its last verified value and is stamped stale.",
   "owner": "Manzela",
   "claims": [
     {
-      "id": "atelier_tests",
-      "repo": "Atelier",
+      "id": "alwayson_pkg",
+      "repo": "alwayson-memory-mcp",
+      "kind": "npm_zero_deps",
+      "label": "Companion CLI package"
+    },
+    {
+      "id": "alwayson_tests",
+      "repo": "alwayson-memory-mcp",
+      "kind": "js_test_count",
+      "label": "CLI test cases"
+    },
+    {
+      "id": "sdlc_z3",
+      "repo": "Agentic-Driven-SDLC",
+      "kind": "z3_checks",
+      "label": "Z3 formal assertions"
+    },
+    {
+      "id": "sdlc_tests",
+      "repo": "Agentic-Driven-SDLC",
       "kind": "test_count",
       "label": "Test functions"
+    },
+    {
+      "id": "workforce_tests",
+      "repo": "workforce-observability",
+      "kind": "js_test_count",
+      "label": "Test cases"
     },
     {
       "id": "autonomousagent_tests",
@@ -21,6 +45,12 @@
       "label": "Test functions"
     },
     {
+      "id": "agos_rules",
+      "repo": "Antigravity-OS",
+      "kind": "rule_count",
+      "label": "Constitution rules"
+    },
+    {
       "id": "agdag_tests",
       "repo": "agent-dag-pipeline",
       "kind": "test_count",
@@ -33,16 +63,17 @@
       "label": "O·R·A·V gate thresholds"
     },
     {
-      "id": "agos_rules",
-      "repo": "Antigravity-OS",
-      "kind": "rule_count",
-      "label": "Constitution rules"
-    },
-    {
       "id": "gemma4_failure_modes",
       "repo": "gemma4-vllm-deployment",
       "kind": "runbook_sections",
       "label": "Documented failure modes, forensic runbook"
+    },
+    {
+      "id": "wpmultisite_schema_lines",
+      "repo": "WP-Multisite",
+      "kind": "file_lines",
+      "file": "SchemaServiceProvider.php",
+      "label": "JSON-LD schema generator, lines"
     }
   ]
 }

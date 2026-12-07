@@ -1,21 +1,57 @@
 {
   "claims": [
     {
-      "id": "atelier_tests",
+      "id": "alwayson_pkg",
+      "label": "Companion CLI package",
+      "repo": "Manzela/alwayson-memory-mcp",
+      "value": "v3.2.0 · 0 runtime deps",
+      "derived_by": "`version` & `dependencies` in `package.json`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "alwayson_tests",
+      "label": "CLI test cases",
+      "repo": "Manzela/alwayson-memory-mcp",
+      "value": "14 in 1 file",
+      "derived_by": "`test(`/`it(` count across `*.test.*`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "sdlc_z3",
+      "label": "Z3 formal assertions",
+      "repo": "Manzela/Agentic-Driven-SDLC",
+      "value": "34",
+      "derived_by": "`check(` calls in `verification/formal_verification_merged.py`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "sdlc_tests",
       "label": "Test functions",
-      "repo": "Manzela/Atelier",
-      "value": "1,315 in 120 files",
-      "derived_by": "`grep -rcE '^\\s*(async )?def test_' --include='*.py'` on fresh clone",
-      "verified_at": "2026-08-10",
-      "stale": true
+      "repo": "Manzela/Agentic-Driven-SDLC",
+      "value": "643 in 71 files",
+      "derived_by": "`def test_` count across `*.py`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "workforce_tests",
+      "label": "Test cases",
+      "repo": "Manzela/workforce-observability",
+      "value": "275 in 17 files",
+      "derived_by": "`test(`/`it(` count across `*.test.*`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
     },
     {
       "id": "autonomousagent_tests",
       "label": "Test functions",
       "repo": "Manzela/AutonomousAgent",
       "value": "2,011 in 198 files",
-      "derived_by": "`grep -rcE '^\\s*(async )?def test_' --include='*.py'` on fresh clone",
-      "verified_at": "2026-11-30",
+      "derived_by": "`def test_` count across `*.py`, fresh clone",
+      "verified_at": "2026-12-06",
       "stale": false
     },
     {
@@ -23,8 +59,17 @@
       "label": "Test functions",
       "repo": "Manzela/Antigravity-OS",
       "value": "133 in 9 files",
-      "derived_by": "`grep -rcE '^\\s*(async )?def test_' --include='*.py'` on fresh clone",
-      "verified_at": "2026-11-30",
+      "derived_by": "`def test_` count across `*.py`, fresh clone",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "agos_rules",
+      "label": "Constitution rules",
+      "repo": "Manzela/Antigravity-OS",
+      "value": "9",
+      "derived_by": "count of `templates/rules/*.md`, fresh clone",
+      "verified_at": "2026-12-06",
       "stale": false
     },
     {
@@ -32,8 +77,8 @@
       "label": "Test functions",
       "repo": "Manzela/agent-dag-pipeline",
       "value": "61 in 4 files",
-      "derived_by": "`grep -rcE '^\\s*(async )?def test_' --include='*.py'` on fresh clone",
-      "verified_at": "2026-11-30",
+      "derived_by": "`def test_` count across `*.py`, fresh clone",
+      "verified_at": "2026-12-06",
       "stale": false
     },
     {
@@ -42,16 +87,7 @@
       "repo": "Manzela/agent-dag-pipeline",
       "value": "0.6 / 0.7 / 0.8 / 0.6",
       "derived_by": "constants in `agent_dag/config.py`, fresh clone",
-      "verified_at": "2026-11-30",
-      "stale": false
-    },
-    {
-      "id": "agos_rules",
-      "label": "Constitution rules",
-      "repo": "Manzela/Antigravity-OS",
-      "value": "9",
-      "derived_by": "count of `templates/rules/*.md` on fresh clone",
-      "verified_at": "2026-11-30",
+      "verified_at": "2026-12-06",
       "stale": false
     },
     {
@@ -60,7 +96,16 @@
       "repo": "Manzela/gemma4-vllm-deployment",
       "value": "19",
       "derived_by": "numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone",
-      "verified_at": "2026-11-30",
+      "verified_at": "2026-12-06",
+      "stale": false
+    },
+    {
+      "id": "wpmultisite_schema_lines",
+      "label": "JSON-LD schema generator, lines",
+      "repo": "Manzela/WP-Multisite",
+      "value": "1,057",
+      "derived_by": "line count of `SchemaServiceProvider.php`, fresh clone",
+      "verified_at": "2026-12-06",
       "stale": false
     }
   ]

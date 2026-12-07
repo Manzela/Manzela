@@ -1,0 +1,102 @@
+{
+  "as_of": "2026-12-06",
+  "source": "github-graphql linguist bytes, public non-fork owned repos",
+  "repos": [
+    "agent-dag-pipeline",
+    "Agentic-Driven-SDLC",
+    "alwayson-memory-mcp",
+    "Antigravity-OS",
+    "Autonomous-Agent-2.0",
+    "AutonomousAgent",
+    "gemma4-vllm-deployment",
+    "HumanizerCo",
+    "Manzela",
+    "pipeline-observatory",
+    "predictstream",
+    "workforce-observability",
+    "WP-Multisite",
+    "WWAW"
+  ],
+  "langs": [
+    {
+      "lang": "Python",
+      "bytes": 47836591
+    },
+    {
+      "lang": "TypeScript",
+      "bytes": 7852500
+    },
+    {
+      "lang": "JavaScript",
+      "bytes": 2366051
+    },
+    {
+      "lang": "PHP",
+      "bytes": 638789
+    },
+    {
+      "lang": "HTML",
+      "bytes": 622723
+    },
+    {
+      "lang": "TeX",
+      "bytes": 434546
+    },
+    {
+      "lang": "Shell",
+      "bytes": 423910
+    },
+    {
+      "lang": "Blade",
+      "bytes": 378675
+    },
+    {
+      "lang": "BibTeX Style",
+      "bytes": 156486
+    },
+    {
+      "lang": "PowerShell",
+      "bytes": 151659
+    },
+    {
+      "lang": "Rust",
+      "bytes": 119971
+    },
+    {
+      "lang": "HCL",
+      "bytes": 116878
+    },
+    {
+      "lang": "Nix",
+      "bytes": 110365
+    },
+    {
+      "lang": "CSS",
+      "bytes": 89426
+    },
+    {
+      "lang": "SCSS",
+      "bytes": 13218
+    },
+    {
+      "lang": "PLpgSQL",
+      "bytes": 9012
+    },
+    {
+      "lang": "Dockerfile",
+      "bytes": 7063
+    },
+    {
+      "lang": "Makefile",
+      "bytes": 6314
+    },
+    {
+      "lang": "Jinja",
+      "bytes": 666
+    },
+    {
+      "lang": "Tape",
+      "bytes": 356
+    }
+  ]
+}
