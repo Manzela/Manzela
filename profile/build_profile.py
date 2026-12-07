@@ -498,7 +498,6 @@ PILLS = {
     "portfolio": ("Portfolio", "secondary", 98),
     "writing": ("Writing", "secondary", 90),
     "linkedin": ("LinkedIn", "secondary", 98),
-    "email": ("danielq1603@gmail.com", "email", 178),
 }
 
 CARDS = {
@@ -633,20 +632,6 @@ def render_pill_svg(slug: str, theme: str) -> str:
                 f'<path d="M{ax},17 L{ax + 6},11 M{ax + 1.5},11 H{ax + 6} V15.5" '
                 'fill="none" stroke="#fffaf5" stroke-width="1.4" '
                 'stroke-linecap="round" stroke-linejoin="round"/>',
-            ]
-        )
-    elif kind == "email":
-        parts.extend(
-            [
-                f'<rect x="0.5" y="0.5" width="{w - 1}" height="{ch - 1}" rx="13.5" '
-                f'fill="{t["pill_bg"]}" stroke="{t["edge"]}" stroke-width="1"/>',
-                f'<rect x="12" y="9.5" width="12" height="9" rx="1.6" '
-                f'fill="none" stroke="{t["acc"]}" stroke-width="1.3"/>',
-                f'<path d="M12.5,10.2 L18,14.5 L23.5,10.2" '
-                f'fill="none" stroke="{t["acc"]}" stroke-width="1.3" '
-                'stroke-linecap="round" stroke-linejoin="round"/>',
-                f'<text x="30" y="18" font-family="{SANS}" font-size="11.5" '
-                f'font-weight="500" fill="{t["ink"]}">{xml_escape(label)}</text>',
             ]
         )
     else:
