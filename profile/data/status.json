@@ -7,7 +7,7 @@
     "last_checked": "2026-12-07"
   },
   "workforce": {
-    "state": "operational",
+    "state": "unverified",
     "consecutive_404s": 0,
     "last_ok": "2026-12-07",
     "url": "https://workforce-observability.grok.me/",
