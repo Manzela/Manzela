@@ -2,29 +2,29 @@
   "alwayson": {
     "state": "operational",
     "consecutive_404s": 0,
-    "last_ok": "2026-12-06",
+    "last_ok": "2026-12-07",
     "url": "https://always-on.cloud",
-    "last_checked": "2026-12-06"
+    "last_checked": "2026-12-07"
   },
   "workforce": {
     "state": "operational",
     "consecutive_404s": 0,
-    "last_ok": "2026-12-06",
+    "last_ok": "2026-12-07",
     "url": "https://workforce-observability.grok.me/",
-    "last_checked": "2026-12-06"
+    "last_checked": "2026-12-07"
   },
   "atelier": {
     "state": "operational",
     "consecutive_404s": 0,
-    "last_ok": "2026-12-06",
+    "last_ok": "2026-12-07",
     "url": "https://atelier.autonomous-agent.dev",
-    "last_checked": "2026-12-06"
+    "last_checked": "2026-12-07"
   },
   "agos": {
     "state": "operational",
     "consecutive_404s": 0,
-    "last_ok": "2026-12-06",
+    "last_ok": "2026-12-07",
     "url": "https://pypi.org/pypi/ag-os/json",
-    "last_checked": "2026-12-06"
+    "last_checked": "2026-12-07"
   }
 }

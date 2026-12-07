@@ -162,4 +162,4 @@ A nightly workflow ([profile-refresh.yml](https://github.com/Manzela/Manzela/blo
 
 </details>
 
-<sub>Last sync: <!--START_SECTION:stamp-->2026-12-06<!--END_SECTION:stamp--> · Tel Aviv</sub>
+<sub>Last sync: <!--START_SECTION:stamp-->2026-12-07<!--END_SECTION:stamp--> · Tel Aviv</sub>
