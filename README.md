@@ -13,7 +13,6 @@ Most AI demos look great for five minutes and fall apart on real jobs. They forg
   <a href="https://manzela.github.io/Manzela/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/portfolio-light.svg"><img src="profile/pills/portfolio-light.svg" width="98" height="34" alt="Portfolio"></picture></a>
   <a href="https://medium.com/@manzela"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/writing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/writing-light.svg"><img src="profile/pills/writing-light.svg" width="90" height="34" alt="Writing"></picture></a>
   <a href="https://linkedin.com/in/manzela"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/linkedin-light.svg"><img src="profile/pills/linkedin-light.svg" width="98" height="34" alt="LinkedIn"></picture></a>
-  <a href="mailto:danielq1603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/pills/email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/pills/email-light.svg"><img src="profile/pills/email-light.svg" width="178" height="34" alt="danielq1603@gmail.com"></picture></a>
 </p>
 
 <p>
@@ -134,7 +133,7 @@ An experimental UI design agent built for the Google for Startups AI Agents Chal
   </picture>
 </p>
 
-I build retail AI products at Nexite during the day and open-source tools at night. If you want to compare notes, email me at **[danielq1603@gmail.com](mailto:danielq1603@gmail.com)** or reach me on [LinkedIn](https://linkedin.com/in/manzela).
+If you want to compare notes on AI products or guardrails, reach me on **[LinkedIn](https://linkedin.com/in/manzela)**.
 
 <details>
 <summary>How this page stays up to date</summary>
