@@ -146,18 +146,18 @@ A nightly workflow ([profile-refresh.yml](https://github.com/Manzela/Manzela/blo
 <!--START_SECTION:claims-->
 | Claim | Value | Derived by | Verified |
 |---|---:|---|---|
-| Companion CLI package ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | v3.2.0 · 0 runtime deps | `version` & `dependencies` in `package.json`, fresh clone | 2026-12-06 |
-| CLI test cases ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | 14 in 1 file | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-06 |
-| Z3 formal assertions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 34 | `check(` calls in `verification/formal_verification_merged.py`, fresh clone | 2026-12-06 |
-| Test functions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 643 in 71 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
-| Test cases ([workforce-observability](https://github.com/Manzela/workforce-observability)) | 275 in 17 files | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-06 |
-| Test functions ([AutonomousAgent](https://github.com/Manzela/AutonomousAgent)) | 2,011 in 198 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
-| Test functions ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 133 in 9 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
-| Constitution rules ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 9 | count of `templates/rules/*.md`, fresh clone | 2026-12-06 |
-| Test functions ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 61 in 4 files | `def test_` count across `*.py`, fresh clone | 2026-12-06 |
-| O·R·A·V gate thresholds ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 0.6 / 0.7 / 0.8 / 0.6 | constants in `agent_dag/config.py`, fresh clone | 2026-12-06 |
-| Documented failure modes, forensic runbook ([gemma4-vllm-deployment](https://github.com/Manzela/gemma4-vllm-deployment)) | 19 | numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone | 2026-12-06 |
-| JSON-LD schema generator, lines ([WP-Multisite](https://github.com/Manzela/WP-Multisite)) | 1,057 | line count of `SchemaServiceProvider.php`, fresh clone | 2026-12-06 |
+| Companion CLI package ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | v3.2.0 · 0 runtime deps | `version` & `dependencies` in `package.json`, fresh clone | 2026-12-07 |
+| CLI test cases ([alwayson-memory-mcp](https://github.com/Manzela/alwayson-memory-mcp)) | 14 in 1 file | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-07 |
+| Z3 formal assertions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 34 | `check(` calls in `verification/formal_verification_merged.py`, fresh clone | 2026-12-07 |
+| Test functions ([Agentic-Driven-SDLC](https://github.com/Manzela/Agentic-Driven-SDLC)) | 643 in 71 files | `def test_` count across `*.py`, fresh clone | 2026-12-07 |
+| Test cases ([workforce-observability](https://github.com/Manzela/workforce-observability)) | 275 in 17 files | `test(`/`it(` count across `*.test.*`, fresh clone | 2026-12-07 |
+| Test functions ([AutonomousAgent](https://github.com/Manzela/AutonomousAgent)) | 2,011 in 198 files | `def test_` count across `*.py`, fresh clone | 2026-12-07 |
+| Test functions ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 133 in 9 files | `def test_` count across `*.py`, fresh clone | 2026-12-07 |
+| Constitution rules ([Antigravity-OS](https://github.com/Manzela/Antigravity-OS)) | 9 | count of `templates/rules/*.md`, fresh clone | 2026-12-07 |
+| Test functions ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 61 in 4 files | `def test_` count across `*.py`, fresh clone | 2026-12-07 |
+| O·R·A·V gate thresholds ([agent-dag-pipeline](https://github.com/Manzela/agent-dag-pipeline)) | 0.6 / 0.7 / 0.8 / 0.6 | constants in `agent_dag/config.py`, fresh clone | 2026-12-07 |
+| Documented failure modes, forensic runbook ([gemma4-vllm-deployment](https://github.com/Manzela/gemma4-vllm-deployment)) | 19 | numbered `###` sections in `docs/FORENSIC_RUNBOOK.md`, fresh clone | 2026-12-07 |
+| JSON-LD schema generator, lines ([WP-Multisite](https://github.com/Manzela/WP-Multisite)) | 1,057 | line count of `SchemaServiceProvider.php`, fresh clone | 2026-12-07 |
 <!--END_SECTION:claims-->
 
 </details>
