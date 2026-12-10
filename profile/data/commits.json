@@ -1,13 +1,9 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "source": "github-graphql authored commits, public non-fork owned repos, auto-bot excluded",
   "window_days": 365,
   "total": 898,
   "days": [
-    {
-      "date": "2025-12-09",
-      "count": 0
-    },
     {
       "date": "2025-12-10",
       "count": 0
@@ -1466,6 +1462,10 @@
     },
     {
       "date": "2026-12-09",
+      "count": 0
+    },
+    {
+      "date": "2026-12-10",
       "count": 0
     }
   ]
