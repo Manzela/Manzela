@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-16",
   "source": "github-graphql linguist bytes, public non-fork owned repos",
   "repos": [
     "agent-dag-pipeline",
@@ -28,7 +28,7 @@
     },
     {
       "lang": "JavaScript",
-      "bytes": 2366051
+      "bytes": 2373334
     },
     {
       "lang": "PHP",
@@ -96,7 +96,7 @@
     },
     {
       "lang": "Tape",
-      "bytes": 356
+      "bytes": 377
     }
   ]
 }
