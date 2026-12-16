@@ -108,7 +108,7 @@ An experimental UI design agent built for the Google for Startups AI Agents Chal
 
 **Recent releases**
 <!--START_SECTION:releases-->
-- [alwayson-memory-mcp — v3.2.0 — Companion CLI (setup, doctor, verify, demo)](https://github.com/Manzela/alwayson-memory-mcp/releases/tag/v3.2.0) · 2026-12
+- [alwayson-memory-mcp — v3.2.1 — Violet Brand Refresh & Companion CLI](https://github.com/Manzela/alwayson-memory-mcp/releases/tag/v3.2.1) · 2026-12
 - [AutonomousAgent — phase1.0.1-accepted](https://github.com/Manzela/AutonomousAgent/releases/tag/phase1.0.1-accepted) · 2026-05
 - [Antigravity-OS — v1.2.0: Dreaming Module — Self-Improvement for Any LLM](https://github.com/Manzela/Antigravity-OS/releases/tag/v1.2.0) · 2026-05
 <!--END_SECTION:releases-->
