@@ -161,4 +161,4 @@ A nightly workflow ([profile-refresh.yml](https://github.com/Manzela/Manzela/blo
 
 </details>
 
-<sub>Last sync: <!--START_SECTION:stamp-->2026-12-16<!--END_SECTION:stamp--> · Tel Aviv</sub>
+<sub>Last sync: <!--START_SECTION:stamp-->2026-12-17<!--END_SECTION:stamp--> · Tel Aviv</sub>
